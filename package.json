@@ -36,5 +36,5 @@
     "esbuild": "^0.24.0",
     "typescript": "^5.3.3"
   },
-  "mcpName": "io.github.striderlabs/angi"
+  "mcpName": "io.github.markswendsen-code/angi"
 }
