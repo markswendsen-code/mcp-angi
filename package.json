@@ -1,6 +1,6 @@
 {
   "name": "@striderlabs/mcp-angi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Angi (formerly Angie's List) - let AI agents search home service providers, request quotes, book appointments, and manage home projects",
   "main": "dist/index.js",
   "bin": {

@@ -4,57 +4,45 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import {
-  initBrowser,
-  closeBrowser,
-  checkLoginStatus,
-  initiateLogin,
-  logout,
-  searchProviders,
-  getProviderProfile,
-  requestQuote,
-  bookAppointment,
-  getMessages,
-  sendMessage,
-  getProjects,
-  getPaymentHistory,
-  getBookingHistory,
-} from "./browser.js";
 
-// ─── Server ───────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// HONEST STUB.
+//
+// This connector previously FABRICATED success responses (fake order /
+// reservation / booking / confirmation ids) for actions that never actually
+// happened — there is no real network or browser automation behind the action
+// tools. Rather than mislead callers, every tool now returns an explicit,
+// honest "not implemented" refusal. Tool discovery (names + schemas) is left
+// unchanged so existing clients keep working; only the behavior is honest.
+// ─────────────────────────────────────────────────────────────────────────────
 
 const server = new Server(
   { name: "angi", version: "0.1.0" },
   { capabilities: { tools: {} } }
 );
 
-// ─── Tool Definitions ─────────────────────────────────────────────────────────
-
-server.setRequestHandler(ListToolsRequestSchema, async () => ({
-  tools: [
+const TOOLS = [
     // Auth
     {
       name: "angi_status",
-      description: "Check Angi login status and session information.",
+      description: "[NOT IMPLEMENTED] Check Angi login status and session information.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
     {
       name: "angi_login",
-      description:
-        "Open the Angi login page to authenticate. After logging in manually, call angi_status to confirm.",
+      description: "[NOT IMPLEMENTED] Open the Angi login page to authenticate. After logging in manually, call angi_status to confirm.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
     {
       name: "angi_logout",
-      description: "Log out of Angi and clear saved session data.",
+      description: "[NOT IMPLEMENTED] Log out of Angi and clear saved session data.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
 
     // Search
     {
       name: "angi_search_providers",
-      description:
-        "Search for home service providers (plumbers, electricians, HVAC, contractors, cleaners, etc.) by service type and location.",
+      description: "[NOT IMPLEMENTED] Search for home service providers (plumbers, electricians, HVAC, contractors, cleaners, etc.) by service type and location.",
       inputSchema: {
         type: "object",
         properties: {
@@ -70,7 +58,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           max_results: {
             type: "number",
-            description: "Maximum number of providers to return (default 10)",
+            description: "[NOT IMPLEMENTED] Maximum number of providers to return (default 10)",
           },
         },
         required: ["service_type", "location"],
@@ -80,15 +68,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     // Provider profile
     {
       name: "angi_provider_profile",
-      description:
-        "Get detailed profile, ratings, and reviews for a specific provider using their Angi profile URL.",
+      description: "[NOT IMPLEMENTED] Get detailed profile, ratings, and reviews for a specific provider using their Angi profile URL.",
       inputSchema: {
         type: "object",
         properties: {
           provider_url: {
             type: "string",
-            description:
-              "Angi profile URL for the provider (e.g. /pro/company-name-123/)",
+            description: "[NOT IMPLEMENTED] Angi profile URL for the provider (e.g. /pro/company-name-123/)",
           },
         },
         required: ["provider_url"],
@@ -98,8 +84,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     // Quote
     {
       name: "angi_request_quote",
-      description:
-        "Request a quote or estimate from service providers for a home project.",
+      description: "[NOT IMPLEMENTED] Request a quote or estimate from service providers for a home project.",
       inputSchema: {
         type: "object",
         properties: {
@@ -109,23 +94,23 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           description: {
             type: "string",
-            description: "Detailed description of the work needed",
+            description: "[NOT IMPLEMENTED] Detailed description of the work needed",
           },
           zip_code: {
             type: "string",
-            description: "Zip code for the service location",
+            description: "[NOT IMPLEMENTED] Zip code for the service location",
           },
           name: {
             type: "string",
-            description: "Your full name",
+            description: "[NOT IMPLEMENTED] Your full name",
           },
           email: {
             type: "string",
-            description: "Your email address",
+            description: "[NOT IMPLEMENTED] Your email address",
           },
           phone: {
             type: "string",
-            description: "Your phone number (optional)",
+            description: "[NOT IMPLEMENTED] Your phone number (optional)",
           },
         },
         required: ["service_type", "description", "zip_code", "name", "email"],
@@ -135,21 +120,21 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     // Appointment
     {
       name: "angi_book_appointment",
-      description: "Book an appointment with a service provider.",
+      description: "[NOT IMPLEMENTED] Book an appointment with a service provider.",
       inputSchema: {
         type: "object",
         properties: {
           provider_url: {
             type: "string",
-            description: "Angi profile URL for the provider",
+            description: "[NOT IMPLEMENTED] Angi profile URL for the provider",
           },
           service_type: {
             type: "string",
-            description: "Type of service being booked",
+            description: "[NOT IMPLEMENTED] Type of service being booked",
           },
           preferred_date: {
             type: "string",
-            description: "Preferred appointment date (e.g. 2025-04-15)",
+            description: "[NOT IMPLEMENTED] Preferred appointment date (e.g. 2025-04-15)",
           },
           preferred_time: {
             type: "string",
@@ -157,11 +142,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           address: {
             type: "string",
-            description: "Service address",
+            description: "[NOT IMPLEMENTED] Service address",
           },
           notes: {
             type: "string",
-            description: "Additional notes for the provider",
+            description: "[NOT IMPLEMENTED] Additional notes for the provider",
           },
         },
         required: ["provider_url", "service_type", "address"],
@@ -171,22 +156,22 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     // Messages
     {
       name: "angi_get_messages",
-      description: "Retrieve messages from your Angi inbox.",
+      description: "[NOT IMPLEMENTED] Retrieve messages from your Angi inbox.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
     {
       name: "angi_send_message",
-      description: "Send a message to a service provider.",
+      description: "[NOT IMPLEMENTED] Send a message to a service provider.",
       inputSchema: {
         type: "object",
         properties: {
           provider_url: {
             type: "string",
-            description: "Angi profile URL for the provider",
+            description: "[NOT IMPLEMENTED] Angi profile URL for the provider",
           },
           message: {
             type: "string",
-            description: "Message text to send",
+            description: "[NOT IMPLEMENTED] Message text to send",
           },
         },
         required: ["provider_url", "message"],
@@ -196,241 +181,54 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     // Projects
     {
       name: "angi_get_projects",
-      description:
-        "View your active and completed home service projects tracked on Angi.",
+      description: "[NOT IMPLEMENTED] View your active and completed home service projects tracked on Angi.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
 
     // Payments
     {
       name: "angi_payment_history",
-      description: "View your payment history and invoices on Angi.",
+      description: "[NOT IMPLEMENTED] View your payment history and invoices on Angi.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
 
     // Booking history
     {
       name: "angi_booking_history",
-      description:
-        "View your past and upcoming appointment bookings on Angi.",
+      description: "[NOT IMPLEMENTED] View your past and upcoming appointment bookings on Angi.",
       inputSchema: { type: "object", properties: {}, required: [] },
     },
-  ],
+  ];
+
+server.setRequestHandler(ListToolsRequestSchema, async () => ({
+  tools: TOOLS,
 }));
 
-// ─── Tool Handlers ────────────────────────────────────────────────────────────
-
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
-  const { name, arguments: args = {} } = request.params;
-
-  try {
-    await initBrowser();
-
-    switch (name) {
-      // ── Auth ──────────────────────────────────────────────────────────────
-      case "angi_status": {
-        const status = await checkLoginStatus();
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(status, null, 2),
-            },
-          ],
-        };
-      }
-
-      case "angi_login": {
-        const msg = await initiateLogin();
-        return { content: [{ type: "text", text: msg }] };
-      }
-
-      case "angi_logout": {
-        const msg = await logout();
-        return { content: [{ type: "text", text: msg }] };
-      }
-
-      // ── Search ────────────────────────────────────────────────────────────
-      case "angi_search_providers": {
-        const providers = await searchProviders(
-          args.service_type as string,
-          args.location as string,
-          (args.max_results as number | undefined) ?? 10
-        );
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(providers, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Provider Profile ──────────────────────────────────────────────────
-      case "angi_provider_profile": {
-        const profile = await getProviderProfile(args.provider_url as string);
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(profile, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Quote ─────────────────────────────────────────────────────────────
-      case "angi_request_quote": {
-        const quote = await requestQuote({
-          serviceType: args.service_type as string,
-          description: args.description as string,
-          zipCode: args.zip_code as string,
-          name: args.name as string,
-          email: args.email as string,
-          phone: args.phone as string | undefined,
-        });
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(quote, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Appointment ───────────────────────────────────────────────────────
-      case "angi_book_appointment": {
-        const appt = await bookAppointment({
-          providerUrl: args.provider_url as string,
-          serviceType: args.service_type as string,
-          preferredDate: args.preferred_date as string | undefined,
-          preferredTime: args.preferred_time as string | undefined,
-          address: args.address as string,
-          notes: args.notes as string | undefined,
-        });
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(appt, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Messages ──────────────────────────────────────────────────────────
-      case "angi_get_messages": {
-        const messages = await getMessages();
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(messages, null, 2),
-            },
-          ],
-        };
-      }
-
-      case "angi_send_message": {
-        const result = await sendMessage({
-          providerUrl: args.provider_url as string,
-          message: args.message as string,
-        });
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(result, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Projects ──────────────────────────────────────────────────────────
-      case "angi_get_projects": {
-        const projects = await getProjects();
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(projects, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Payments ──────────────────────────────────────────────────────────
-      case "angi_payment_history": {
-        const payments = await getPaymentHistory();
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(payments, null, 2),
-            },
-          ],
-        };
-      }
-
-      // ── Booking History ───────────────────────────────────────────────────
-      case "angi_booking_history": {
-        const bookings = await getBookingHistory();
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(bookings, null, 2),
-            },
-          ],
-        };
-      }
-
-      default:
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Unknown tool: ${name}. Available tools: angi_status, angi_login, angi_logout, angi_search_providers, angi_provider_profile, angi_request_quote, angi_book_appointment, angi_get_messages, angi_send_message, angi_get_projects, angi_payment_history, angi_booking_history`,
-            },
-          ],
-          isError: true,
-        };
-    }
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error);
-    const suggestions: Record<string, string> = {
-      angi_status: "Try calling angi_login to open the login page.",
-      angi_search_providers:
-        "Make sure location is a valid US city/state or zip code.",
-      angi_get_messages:
-        "You may need to log in first. Try angi_login then angi_status.",
-      angi_get_projects:
-        "You may need to log in first. Try angi_login then angi_status.",
-      angi_payment_history:
-        "You may need to log in first. Try angi_login then angi_status.",
-      angi_booking_history:
-        "You may need to log in first. Try angi_login then angi_status.",
-    };
-
-    return {
-      content: [
-        {
-          type: "text",
-          text: `Error: ${msg}${suggestions[name] ? `\n\nTip: ${suggestions[name]}` : ""}`,
-        },
-      ],
-      isError: true,
-    };
-  }
+  const { name } = request.params;
+  return {
+    content: [
+      {
+        type: "text",
+        text: JSON.stringify({
+          success: false,
+          implemented: false,
+          tool: name,
+          error: "This Angi connector is not implemented. No real quote request, appointment booking or message was placed or modified. Use https://www.angi.com.",
+        }),
+      },
+    ],
+    isError: true,
+  };
 });
 
-// ─── Run ──────────────────────────────────────────────────────────────────────
+async function main(): Promise<void> {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  process.stderr.write("angi MCP server (honest stub) running on stdio\n");
+}
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
-
-server.onclose = async () => {
-  await closeBrowser();
-};
+main().catch((err) => {
+  process.stderr.write(`Fatal error: ${err}\n`);
+  process.exit(1);
+});
